@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h1 id="status">Aguardando...</h1>
+
+<script>
+const ws = new WebSocket("ws://localhost:3000");
+
+ws.onmessage = (event) => {
+    const data = JSON.parse(event.data);
+
+    if (data.tipo === "ALERTA") {
+        const el = document.getElementById("status");
+
+        el.style.color = "red";
+        el.innerText = "🚨 ALERTA! Nível: " + data.nivel;
+
+        alert("ALERTA DE ENCHENTE!");
+    }
+};
+</script>
+
+</body>
+</html>
